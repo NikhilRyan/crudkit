@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUDKit Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💠</text></svg>">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">💠</div>
+                <h1>CRUDKit</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#/" class="nav-item active" data-route="/">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <div class="nav-divider">MODELS</div>
+                <div id="model-nav">
+                    <!-- Model links injected here -->
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="connection-status online">
+                    <span class="dot"></span> Connected
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumbs">
+                    <span id="page-title">Dashboard</span>
+                </div>
+                <div class="actions">
+                    <button id="theme-toggle" class="btn-icon" title="Toggle Theme">🌙</button>
+                    <a href="/api/docs" target="_blank" class="btn-secondary">API Docs</a>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                <!-- Views injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template id="tmpl-dashboard">
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Models</h3>
+                <div class="value" id="stat-models">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>System Status</h3>
+                <div class="value status-ok">Healthy</div>
+            </div>
+            <div class="stat-card">
+                <h3>Database</h3>
+                <div class="value status-ok">Connected</div>
+            </div>
+        </div>
+        
+        <div class="section-header">
+            <h2>Quick Actions</h2>
+        </div>
+        <div class="quick-actions">
+            <!-- Driven by JS -->
+        </div>
+    </template>
+
+    <template id="tmpl-model-list">
+        <div class="list-header">
+            <h2 id="list-model-name">Model Name</h2>
+            <button class="btn-primary" id="btn-create-record">+ New Record</button>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search records..." id="search-input">
+            <div class="filters">
+                <!-- Filter builders go here -->
+            </div>
+        </div>
+
+        <div class="data-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr id="table-header">
+                        <!-- Headers injected here -->
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button class="btn-sm" id="btn-prev">Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button class="btn-sm" id="btn-next">Next</button>
+        </div>
+    </template>
+
+    <template id="tmpl-model-form">
+        <div class="form-header">
+            <button class="btn-text" id="btn-back">← Back</button>
+            <h2 id="form-title">Create Record</h2>
+        </div>
+
+        <form id="record-form" class="record-form">
+            <!-- Form fields injected here -->
+        </form>
+
+        <div class="form-actions">
+            <button class="btn-secondary" id="btn-cancel">Cancel</button>
+            <button class="btn-primary" id="btn-save">Save Record</button>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

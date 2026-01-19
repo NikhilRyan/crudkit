@@ -1,0 +1,3 @@
+-- Init SQL
+-- Leaving this empty to allow GORM AutoMigrate to handle schema creation.
+-- This prevents conflicts between manual CREATE TABLE and GORM's migration logic.

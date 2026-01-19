@@ -1,0 +1,411 @@
+{
+  "info": {
+    "name": "CRUDKit API",
+    "description": "CRUDKit - Production-grade Go CRUD API library. This collection contains all endpoints for managing your models dynamically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "crudkit-api-collection"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "modelName",
+      "value": "User",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Basic health check endpoint. Returns 200 if the service is running."
+          },
+          "response": []
+        },
+        {
+          "name": "Readiness Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ready",
+              "host": ["{{baseUrl}}"],
+              "path": ["ready"]
+            },
+            "description": "Readiness check including database connectivity. Use for Kubernetes readiness probes."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "item": [
+        {
+          "name": "List Models",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/models",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "models"]
+            },
+            "description": "Returns a list of all registered model names."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CRUD Operations",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"data\": {\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "create"]
+            },
+            "description": "Create a new record. Data is validated against the model's validation tags."
+          },
+          "response": []
+        },
+        {
+          "name": "Get",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"conditions\": {\n    \"id\": 1\n  },\n  \"fields\": [\"id\", \"name\", \"email\"],\n  \"preload\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/get",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "get"]
+            },
+            "description": "Fetch a single record by conditions. Supports field selection and relationship preloading."
+          },
+          "response": []
+        },
+        {
+          "name": "List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"conditions\": {},\n  \"filters\": [\n    {\n      \"field\": \"name\",\n      \"op\": \"LIKE\",\n      \"value\": \"%John%\"\n    }\n  ],\n  \"limit\": 20,\n  \"offset\": 0,\n  \"orderBy\": \"created_at DESC\",\n  \"fields\": [],\n  \"preload\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            },
+            "description": "Fetch multiple records with filtering, pagination, and ordering."
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"conditions\": {\n    \"id\": 1\n  },\n  \"updates\": {\n    \"name\": \"Jane Doe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "update"]
+            },
+            "description": "Update a record. Conditions are required to prevent accidental mass updates."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"conditions\": {\n    \"id\": 1\n  },\n  \"hardDelete\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "delete"]
+            },
+            "description": "Delete a record. Uses soft delete if model has DeletedAt field, unless hardDelete is true."
+          },
+          "response": []
+        },
+        {
+          "name": "Upsert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"data\": {\n    \"email\": \"john@example.com\",\n    \"name\": \"John Updated\"\n  },\n  \"conflictColumns\": [\"email\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/upsert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "upsert"]
+            },
+            "description": "Insert or update a record. On conflict with specified columns, updates existing record."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Batch Operations",
+      "item": [
+        {
+          "name": "Mixed Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"operations\": [\n    {\n      \"operation\": \"create\",\n      \"id\": \"op1\",\n      \"data\": {\n        \"name\": \"User 1\",\n        \"email\": \"user1@example.com\"\n      }\n    },\n    {\n      \"operation\": \"create\",\n      \"id\": \"op2\",\n      \"data\": {\n        \"name\": \"User 2\",\n        \"email\": \"user2@example.com\"\n      }\n    },\n    {\n      \"operation\": \"update\",\n      \"id\": \"op3\",\n      \"conditions\": { \"id\": 1 },\n      \"updates\": { \"name\": \"Updated User\" }\n    },\n    {\n      \"operation\": \"get\",\n      \"id\": \"op4\",\n      \"conditions\": { \"id\": 2 }\n    }\n  ],\n  \"atomic\": false,\n  \"stopOnError\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batch"]
+            },
+            "description": "Execute multiple CRUD operations in a single request. Supports create, update, delete, upsert, and get. Set atomic=true for all-or-nothing transactions."
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"data\": [\n    {\n      \"name\": \"Bulk User 1\",\n      \"email\": \"bulk1@example.com\"\n    },\n    {\n      \"name\": \"Bulk User 2\",\n      \"email\": \"bulk2@example.com\"\n    },\n    {\n      \"name\": \"Bulk User 3\",\n      \"email\": \"bulk3@example.com\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/batch/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batch", "create"]
+            },
+            "description": "Create multiple records in a single transaction."
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"conditions\": [\n    { \"id\": 1 },\n    { \"id\": 2 },\n    { \"id\": 3 }\n  ],\n  \"hardDelete\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/batch/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batch", "delete"]
+            },
+            "description": "Delete multiple records in a single transaction."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Filter Examples",
+      "item": [
+        {
+          "name": "List with Equality Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"filters\": [\n    { \"field\": \"status\", \"op\": \"=\", \"value\": \"active\" }\n  ],\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with Comparison Filters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"filters\": [\n    { \"field\": \"age\", \"op\": \">=\", \"value\": 18 },\n    { \"field\": \"age\", \"op\": \"<\", \"value\": 65 }\n  ],\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with IN Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"filters\": [\n    { \"field\": \"status\", \"op\": \"IN\", \"value\": [\"active\", \"pending\", \"review\"] }\n  ],\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with BETWEEN Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"filters\": [\n    { \"field\": \"price\", \"op\": \"BETWEEN\", \"value\": [100, 500] }\n  ],\n  \"orderBy\": \"price ASC\",\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with NULL Check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelName\": \"{{modelName}}\",\n  \"filters\": [\n    { \"field\": \"deleted_at\", \"op\": \"IS NULL\", \"value\": null }\n  ],\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "list"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
